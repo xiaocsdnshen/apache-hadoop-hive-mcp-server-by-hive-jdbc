@@ -1,0 +1,29 @@
+# Apache Hive MCP Server 配置文件
+
+# MCP 服务器配置
+prefix: apachehive
+serverName: ApacheHiveMCP
+serverVersion: "1.0"
+
+# Hive JDBC 连接配置
+# 格式: jdbc:hive2://<host>:<port>/<database>;principal=<kerberos-principal>
+jdbcUrl: "jdbc:hive2://asp-cmh-122:10000/default;principal=hive/asp-cmh-122@BCHKDC"
+
+# Kerberos 认证配置
+kerberos:
+  enabled: true
+  kdc: asp-cmh-120
+  realm: BCHKDC
+  keytabFile: "D:\\xiaoshen\\workspace\\apache-hadoop-hive-mcp-server-by-cdata\\keytabs\\hive.service.keytab"
+  principal: "hive/asp-cmh-122@BCHKDC"
+
+# 暴露的表（逗号分隔，支持通配符）
+# 格式: schema.table 或 schema.%
+# 留空 = 不暴露任何表
+tables: "default.%"
+
+# 日志配置
+logFile: "./logs/mcp.log"     # 日志文件路径，不配 = 输出到 stderr
+logLevel: "info"              # 日志级别：debug / info / warn / error（默认 debug）
+logMaxSize: 50                # 单个日志文件最大 MB（默认 50），超过后启动时自动轮转
+logMaxFiles: 5                # 最多保留的历史日志文件数（默认 5）
